@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Ninja 🥷</title>
+    <style>
+        :root { --accent: #FFD700; --bg: #000000; --card: #1C1C1E; --text: #FFFFFF; }
+        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); padding: 20px; text-align: center; }
+        
+        h1 { font-size: 2rem; margin-bottom: 5px; }
+        p { color: #888; margin-bottom: 30px; }
+
+        .container { display: flex; flex-direction: column; gap: 15px; max-width: 500px; margin: 0 auto; }
+        
+        .card { background: var(--card); padding: 20px; border-radius: 16px; text-align: left; border: 1px solid #333; }
+        .card.winner { border: 2px solid var(--accent); box-shadow: 0 0 20px rgba(255, 215, 0, 0.2); }
+        
+        label { font-size: 0.8rem; color: #666; text-transform: uppercase; letter-spacing: 1px; }
+        input { width: 100%; padding: 12px; background: #2C2C2E; border: none; border-radius: 8px; color: white; font-size: 1.2rem; margin-top: 5px; box-sizing: border-box; }
+        
+        .btn { width: 100%; padding: 18px; background: var(--accent); color: black; font-weight: 800; border: none; border-radius: 12px; font-size: 1.2rem; margin-top: 20px; cursor: pointer; }
+        
+        #result { margin-top: 20px; padding: 20px; background: #222; border-radius: 16px; display: none; }
+        .save-badge { background: #333; color: var(--accent); padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; }
+
+        /* MONEY LINKS */
+        .money-links { margin-top: 40px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+        .coffee-btn { background: #FFDD00; color: black; padding: 15px 30px; border-radius: 30px; text-decoration: none; font-weight: bold; display: flex; align-items: center; gap: 10px; font-size: 1rem; }
+        .coffee-btn:hover { transform: scale(1.05); transition: 0.2s; }
+    </style>
+</head>
+<body>
+
+    <h1>Price Ninja 🥷</h1>
+    <p>Find the hidden deals. Stop getting scammed.</p>
+
+    <div class="container">
+        <div class="card" id="a">
+            <label>Product 1 (e.g. Regular Size)</label>
+            <input type="number" id="p1" placeholder="Price ($)">
+            <input type="number" id="s1" placeholder="Size (oz/g/ml)">
+        </div>
+
+        <div class="card" id="b">
+            <label>Product 2 (e.g. Family Size)</label>
+            <input type="number" id="p2" placeholder="Price ($)">
+            <input type="number" id="s2" placeholder="Size (oz/g/ml)">
+        </div>
+
+        <button class="btn" onclick="calc()">COMPARE NOW</button>
+
+        <div id="result">
+            <span class="save-badge" id="badge"></span>
+            <h2 id="win-text" style="margin: 10px 0;"></h2>
+            <p id="detail" style="margin:0; font-size:0.9rem;"></p>
+        </div>
+
+        <div class="money-links">
+            <a href="https://www.buymeacoffee.com/Yazinababina" class="coffee-btn" target="_blank">
+                ☕ Buy Me a Coffee
+            </a>
+            <p style="font-size: 0.7rem; opacity: 0.5;">Free tool built by an MBA Grad & AI</p>
+        </div>
+    </div>
+
+    <script>
+        function calc() {
+            let p1 = parseFloat(document.getElementById('p1').value), s1 = parseFloat(document.getElementById('s1').value);
+            let p2 = parseFloat(document.getElementById('p2').value), s2 = parseFloat(document.getElementById('s2').value);
+            if(!p1 || !s1 || !p2 || !s2) return alert("Please enter all numbers!");
+            
+            let u1 = p1/s1, u2 = p2/s2;
+            let res = document.getElementById('result'), c1 = document.getElementById('a'), c2 = document.getElementById('b');
+            
+            c1.classList.remove('winner'); c2.classList.remove('winner');
+            
+            let win, lose, uWin, uLose;
+            if(u1 < u2) { win="Product 1"; uWin=u1; uLose=u2; c1.classList.add('winner'); }
+            else { win="Product 2"; uWin=u2; uLose=u1; c2.classList.add('winner'); }
+            
+            let save = ((uLose - uWin)/uLose)*100;
+            res.style.display = 'block';
+            document.getElementById('badge').innerText = `SAVE ${save.toFixed(0)}%`;
+            document.getElementById('win-text').innerText = `BUY ${win.toUpperCase()}`;
+            document.getElementById('detail').innerText = `${win} is cheaper per unit.`;
+        }
+    </script>
+</body>
+</html>
